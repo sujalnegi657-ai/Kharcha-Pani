@@ -3,14 +3,14 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 
-import authRoutes from './routes/authRoutes.js';
-import categoryRoutes from './routes/categoryRoutes.js';
-import expenseRoutes from './routes/expenseRoutes.js';
-import budgetRoutes from './routes/budgetRoutes.js';
-import goalRoutes from './routes/goalRoutes.js';
-import dashboardRoutes from './routes/dashboardRoutes.js';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
-import { isSupabaseConfigured } from './utils/supabase.js';
+import authRoutes from '../backend/routes/authRoutes.js';
+import categoryRoutes from '../backend/routes/categoryRoutes.js';
+import expenseRoutes from '../backend/routes/expenseRoutes.js';
+import budgetRoutes from '../backend/routes/budgetRoutes.js';
+import goalRoutes from '../backend/routes/goalRoutes.js';
+import dashboardRoutes from '../backend/routes/dashboardRoutes.js';
+import { errorHandler, notFoundHandler } from '../backend/middleware/errorHandler.js';
+import { isSupabaseConfigured } from '../backend/utils/supabase.js';
 
 const app = express();
 
