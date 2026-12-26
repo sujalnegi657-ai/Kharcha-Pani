@@ -31,7 +31,12 @@ export default function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
-  const displayName = user?.full_name || user?.email?.split('@')[0] || 'Friend';
+  const displayName =
+    user?.full_name ||
+    (user?.phone ? `User ${user.phone.slice(-4)}` : null) ||
+    user?.email?.split('@')[0] ||
+    'Friend';
+  const contactLabel = user?.phone || user?.email || 'Verified Member';
   const currentNav = NAV_ITEMS.find((item) => location.pathname.startsWith(item.to));
 
   const renderSidebarContent = (onNavigate) => (
@@ -75,21 +80,15 @@ export default function AppLayout() {
       {/* User profile card & logout */}
       <div className="p-3 mt-auto border-t border-slate-100">
         <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-2.5">
-          {user?.avatar_url ? (
-            <img
-              src={user.avatar_url}
-              alt={displayName}
-              referrerPolicy="no-referrer"
-              className="h-9 w-9 rounded-full object-cover ring-2 ring-white shrink-0"
-            />
-          ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">
-              {getInitials(displayName)}
-            </div>
-          )}
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">
+            {getInitials(displayName)}
+          </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-slate-900">{displayName}</p>
-            <p className="truncate text-[11px] text-slate-500">{user?.email}</p>
+            <p className="truncate text-[11px] text-slate-500">
+              {contactLabel}
+              {user?.age ? ` • ${user.age} yrs` : ''}
+            </p>
           </div>
         </div>
         <button
@@ -151,18 +150,9 @@ export default function AppLayout() {
               </span>
             </div>
           </div>
-          {user?.avatar_url ? (
-            <img
-              src={user.avatar_url}
-              alt={displayName}
-              referrerPolicy="no-referrer"
-              className="h-8 w-8 rounded-full object-cover ring-2 ring-brand-100 shrink-0"
-            />
-          ) : (
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-700 text-[11px] font-bold text-white">
-              {getInitials(displayName)}
-            </div>
-          )}
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-700 text-[11px] font-bold text-white">
+            {getInitials(displayName)}
+          </div>
         </header>
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto">

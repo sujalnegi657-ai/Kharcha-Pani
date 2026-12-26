@@ -56,8 +56,10 @@ function buildQuery(params = {}) {
 }
 
 export const api = {
-  // Auth
+  // Auth & Profile
   getMe: () => request('/auth/me'),
+  updateProfile: (body) =>
+    request('/auth/profile', { method: 'PUT', body: JSON.stringify(body) }),
 
   // Dashboard & analytics summary
   getDashboardSummary: (params) => request(`/dashboard/summary${buildQuery(params)}`),
